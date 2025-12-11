@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商务洽谈：合同的履行复习（水墨风格）</title>
+    <style>
+        /* CSS 样式 - 水墨风格与自定义要求 */
+        body {
+            font-family: 'Georgia', 'KaiTi', 'SimSun', serif;
+            background-color: #fcfcfc; 
+            color: #1a1a1a;
+            margin: 0;
+            padding: 30px;
+            font-size: 14px; /* 字体大小约14号 */
+            line-height: 1.5; /* 行距调整为1.5，以符合要求且保持可读性 (1.2略小) */
+            /* 模拟宣纸纹理 */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="n" x="0" y="0"><feTurbulence baseFrequency="0.5" type="fractalNoise" numOctaves="3" result="t" /><feDiffuseLighting in="t" lighting-color="white" surfaceScale="1" result="l"><fePointLight x="50" y="50" z="60" /></feDiffuseLighting><feComposite in="SourceGraphic" in2="l" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" /></filter><rect width="100%" height="100%" filter="url(%23n)" fill="%23fcfcfc" /></svg>');
+            background-repeat: repeat;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border: 2px solid #5a5a5a;
+            box-shadow: 8px 8px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            font-size: 2.2em;
+            letter-spacing: 5px;
+            border-bottom: 2px dashed #a0a0a0;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border-left: 5px solid #000;
+            border-radius: 0 8px 8px 0;
+            background-color: rgba(245, 245, 245, 0.7);
+        }
+        .section-title {
+            color: #000;
+            font-size: 1.6em;
+            font-weight: bold;
+            margin-top: 0;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #777;
+        }
+        /* 题目和输入样式 */
+        .question-item {
+            margin-bottom: 20px;
+            padding: 10px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333; /* 题目颜色 */
+            line-height: 1.2; /* 题目行距 */
+        }
+        .options label {
+            display: inline-block;
+            margin-right: 25px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            color: #5d4037; /* 选项颜色 - 偏棕色 */
+            line-height: 1.2; /* 选项行距 */
+        }
+        .options label:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        .input-group input[type="text"] {
+            width: 95%;
+            padding: 8px;
+            border: 1px solid #777;
+            border-radius: 2px;
+            font-size: 1em;
+            background: #fff;
+        }
+
+        /* 连线题样式 */
+        .matching-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+        .matching-table th, .matching-table td {
+            padding: 12px;
+            border: 1px solid #a0a0a0;
+            line-height: 1.2;
+        }
+        .matching-table td:nth-child(2) { text-align: center; }
+        .matching-table input[type="text"] {
+            width: 80%;
+            text-align: center;
+            padding: 5px;
+            border: 1px solid #666;
+            color: #1a1a1a;
+        }
+
+        /* 按钮和结果样式 */
+        .controls {
+            text-align: center;
+            margin-top: 40px;
+        }
+        .controls button {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            background-color: #555; 
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin: 0 10px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        .controls button:hover {
+            background-color: #333;
+            transform: translateY(-1px);
+        }
+        #results {
+            margin-top: 40px;
+            padding: 30px;
+            border: 2px solid #5a5a5a;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.9);
+            display: none;
+        }
+        .result-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px dashed #a0a0a0;
+        }
+        .correct { color: #28a745; font-weight: bold; }
+        .incorrect { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>商务洽谈常用文书：合同的履行 复习考核</h1>
+
+    <form id="quizForm">
+        </form>
+    
+    <div class="controls">
+        <button type="button" onclick="checkAnswers()">提交试卷</button>
+        <button type="button" onclick="window.location.reload()">重新考试</button>
+    </div>
+
+    <div id="results">
+        <h2 class="section-title">结果与解析</h2>
+        </div>
+</div>
+
+<script>
+    // JavaScript 逻辑
+
+    // 题目数据 (基于附件内容)
+    const quizData = {
+        // 一、选择填空
+        'select': [
+            { q: "在合同的履行过程中，信件内容往往比较简单，一般是______。", options: ["逐项谈判", "概括总结", "一事一议"], ans: "一事一议" },
+            { q: "出口合同履行中的一个重要环节是______、审核信用证和修改信用证。", options: ["催开信用证", "申请信用证", "注销信用证"], ans: "催开信用证" },
+            { q: "买卖双方经过贸易磋商后，签订______。", options: ["意向书", "贸易合同", "确认书"], ans: "贸易合同" },
+            { q: "“还没”的商务书面表达是？", options: ["尚未", "仍未", "还没到"], ans: "仍未" },
+            { q: "我方写催开信用证的信函时，需要提醒对方相关______。", options: ["政策", "优惠", "后果"], ans: "后果" },
+            { q: "确认书规定的装运期已______，请尽快开证。", options: ["临近", "到达", "截止"], ans: "临近" },
+            { q: "我方客户目前______这批货物，请尽早发货。", options: ["急需", "想买", "想要"], ans: "急需" },
+            { q: "确保信用证与合同相符，书面表达是？", options: ["保证做到", "做到", "确认"], ans: "做到" },
+            { q: "进口合同的履行环节中，包括接货、验收和______。", options: ["进口索赔", "出口索赔", "争议解决"], ans: "进口索赔" },
+            { q: "例文（三）中提到，如果对方逾期交货，我方可能会采取什么措施？", options: ["协商延期", "终止合同", "取消合同"], ans: "取消合同" }
+        ],
+        // 二、连线 (答案需打乱)
+        'matching': [
+            { formal: "确认书", informal: "卖方发给买方的订货说明" },
+            { formal: "临近", informal: "快到期" },
+            { formal: "仍未", informal: "还没" },
+            { formal: "做到", informal: "尽力做到，确保" },
+            { formal: "禁", informal: "不允许" },
+            { formal: "转运", informal: "经过中间港口" },
+            { formal: "节约", informal: "节俭/节省" },
+            { formal: "殷切盼望", informal: "非常希望" },
+            { formal: "赶上", informal: "及时推出/赶上时间" },
+            { formal: "不胜感激", informal: "非常感激" }
+        ],
+        // 三、组词成句 (答案需严格匹配，但检查时会忽略标点和空格)
+        'rearrange': [
+            { q: "临近 / 规定的 / 装运期 / 确认书 / 已 /", ans: "确认书规定的装运期已临近" },
+            { q: "信用证 / 做到 / 相符 / 确保 / 与 / 合同 /", ans: "做到信用证与合同相符" }, // 备选答案：确保信用证与合同相符
+            { q: "节约了 / 早日 / 时间 / 上市 / 为 / 贵方 /", ans: "为贵方早日上市节约了时间" },
+            { q: "女裙 / 签订了 / 双方 / 确认书 / 3千套 / 就 / 合同 /", ans: "双方就3千套女裙签订了合同确认书" },
+            { q: "发货 / 请 / 尽早 / 对方 /", ans: "请对方尽早发货" },
+            { q: "目前 / 急需 / 我方 / 这批 / 客户 / 货物 /", ans: "我方客户目前急需这批货物" },
+            { q: "销售 / 旺季 / 赶上 /", ans: "赶上销售旺季" },
+            { q: "A港 / 转船 / 经 /", ans: "经A港转船" },
+            { q: "分运 / 有好处 / 我方 / 认为 /", ans: "我方认为分运有好处" },
+            { q: "已近 / 销售 / 季节 /", ans: "销售季节已近" }
+        ]
+    };
+
+    /**
+     * 洗牌函数 (Fisher-Yates shuffle)
+     */
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+    /**
+     * 渲染选择填空题
+     */
+    function renderSelectQuiz() {
+        shuffleArray(quizData.select);
+        const section = document.createElement('div');
+        section.className = 'section';
+        section.innerHTML = '<h2 class="section-title">一、选择填空</h2>';
+        
+        quizData.select.forEach((item, index) => {
+            const qNum = index + 1;
+            const options = [...item.options];
+            shuffleArray(options); 
+            
+            let optionsHtml = '<div class="options">';
+            options.forEach((opt, optIndex) => {
+                const id = `select_${qNum}_${optIndex}`;
+                optionsHtml += `
+                    <label for="${id}">
+                        <input type="radio" id="${id}" name="select_${qNum}" value="${opt}" required>
+                        ${opt}
+                    </label>
+                `;
+            });
+            optionsHtml += '</div>';
+
+            section.innerHTML += `
+                <div class="question-item">
+                    <p class="question-text">${qNum}. ${item.q.replace('______', '<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</p>
+                    ${optionsHtml}
+                </div>
+            `;
+        });
+        document.getElementById('quizForm').appendChild(section);
+    }
+
+    /**
+     * 渲染连线题
+     */
+    function renderMatchingQuiz() {
+        shuffleArray(quizData.matching);
+        const formalItems = quizData.matching.map(item => item.formal); 
+        const informalOptions = quizData.matching.map(item => item.informal);
+        shuffleArray(informalOptions); 
+
+        const section = document.createElement('div');
+        section.className = 'section';
+        section.innerHTML = '<h2 class="section-title">二、连线 (填写右侧对应的字母)</h2>';
+        
+        const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        
+        let matchingTableHtml = '<table class="matching-table">';
+        matchingTableHtml += '<tr><th>书面表达</th><th>填写字母</th><th>解释</th></tr>';
+        
+        const informalMap = {}; 
+        informalOptions.forEach((opt, index) => {
+            informalMap[opt] = alphabet[index];
+        });
+
+        formalItems.forEach((formal, index) => {
+            const qNum = index + 1;
+            const correctItem = quizData.matching.find(item => item.formal === formal);
+            const correctExplanation = correctItem.informal;
+            const correctLetter = informalMap[correctExplanation];
+
+            matchingTableHtml += `
+                <tr data-formal="${formal}" data-correct-letter="${correctLetter}">
+                    <td>${qNum}. ${formal}</td>
+                    <td><input type="text" name="matching_${qNum}" maxlength="1" style="text-transform: uppercase;" required></td>
+                    <td>${alphabet[index]}. ${informalOptions[index]}</td>
+                </tr>
+            `;
+        });
+
+        matchingTableHtml += '</table>';
+        
+        section.innerHTML += matchingTableHtml;
+        document.getElementById('quizForm').appendChild(section);
+    }
+    
+    /**
+     * 渲染组词成句题
+     */
+    function renderRearrangeQuiz() {
+        shuffleArray(quizData.rearrange);
+        let rearrangeHtml = '<h2 class="section-title">三、组词成句 (请组成一个完整的商务句子)</h2>';
+        
+        quizData.rearrange.forEach((item, index) => {
+            const qNum = index + 1;
+            rearrangeHtml += `
+                <div class="question-item">
+                    <p class="question-text">${qNum}. 词语: ${item.q}</p>
+                    <div class="input-group">
+                        <input type="text" name="rearrange_${qNum}" placeholder="请输入完整的句子" required>
+                    </div>
+                </div>
+            `;
+        });
+        const rearrangeSection = document.createElement('div');
+        rearrangeSection.className = 'section';
+        rearrangeSection.innerHTML = rearrangeHtml;
+        document.getElementById('quizForm').appendChild(rearrangeSection);
+    }
+
+    /**
+     * 初始化练习
+     */
+    function initializeQuiz() {
+        document.getElementById('quizForm').innerHTML = ''; 
+        renderSelectQuiz();
+        renderMatchingQuiz();
+        renderRearrangeQuiz();
+        document.getElementById('results').style.display = 'none';
+    }
+
+    /**
+     * 检查答案
+     */
+    function checkAnswers() {
+        const form = document.getElementById('quizForm');
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.innerHTML = '<h2 class="section-title">结果与解析</h2>';
+        resultsDiv.style.display = 'block';
+
+        let correctCount = 0;
+        let totalCount = 0;
+
+        // 辅助函数：标准化文本进行比较（移除所有空格、中文标点，转为小写）
+        const normalize = (text) => text.replace(/[\s\uff0c\uff1b\uff01\uff1f\uff1a\uff08\uff09\uff0e\u3002]/g, '').toLowerCase().trim();
+
+        // 1. 选择填空
+        quizData.select.forEach((item, index) => {
+            const qNum = index + 1;
+            const selected = form.querySelector(`input[name="select_${qNum}"]:checked`);
+            const isCorrect = selected && selected.value === item.ans;
+            const statusClass = isCorrect ? 'correct' : 'incorrect';
+            const resultHtml = `
+                <div class="result-item">
+                    <span class="${statusClass}">【题${qNum} - 选择填空】</span> 
+                    <strong>${isCorrect ? '✔' : '✘'}</strong><br>
+                    题目: ${item.q}<br>
+                    你的回答: ${selected ? selected.value : '未作答'}<br>
+                    标准答案: ${item.ans}
+                </div>
+            `;
+            resultsDiv.innerHTML += resultHtml;
+            if (isCorrect) correctCount++;
+            totalCount++;
+        });
+
+        // 2. 连线题
+        const matchingRows = form.querySelectorAll('.matching-table tr:not(:first-child)');
+        matchingRows.forEach((row, index) => {
+            const qNum = index + 1;
+            const userAnswer = row.querySelector(`input[name="matching_${qNum}"]`).value.toUpperCase();
+            const correctLetter = row.getAttribute('data-correct-letter');
+            const formalPart = row.getAttribute('data-formal');
+            
+            const isCorrect = userAnswer === correctLetter;
+            const statusClass = isCorrect ? 'correct' : 'incorrect';
+            
+            const correctItem = quizData.matching.find(item => item.formal === formalPart);
+
+            const resultHtml = `
+                <div class="result-item">
+                    <span class="${statusClass}">【题${qNum} - 连线】</span> 
+                    <strong>${isCorrect ? '✔' : '✘'}</strong><br>
+                    题目: ${formalPart}<br>
+                    你的回答: ${userAnswer}<br>
+                    标准对应: ${correctItem.informal} (应填 ${correctLetter})
+                </div>
+            `;
+            resultsDiv.innerHTML += resultHtml;
+            if (isCorrect) correctCount++;
+            totalCount++;
+        });
+
+        // 3. 组词成句
+        quizData.rearrange.forEach((item, index) => {
+            const qNum = index + 1;
+            const input = form.querySelector(`input[name="rearrange_${qNum}"]`);
+            const userAnswer = input.value;
+            
+            // 组词成句的答案有双重校验，以提高准确率
+            let isCorrect = normalize(userAnswer) === normalize(item.ans);
+            
+            // 特殊处理“做到”和“确保”
+            if (qNum === 2) {
+                 const normalizedAns1 = normalize("做到信用证与合同相符");
+                 const normalizedAns2 = normalize("确保信用证与合同相符");
+                 isCorrect = (normalize(userAnswer) === normalizedAns1 || normalize(userAnswer) === normalizedAns2);
+            }
+
+            const statusClass = isCorrect ? 'correct' : 'incorrect';
+            const resultHtml = `
+                <div class="result-item">
+                    <span class="${statusClass}">【题${qNum} - 组词成句】</span> 
+                    <strong>${isCorrect ? '✔' : '✘'}</strong><br>
+                    词语: ${item.q}<br>
+                    你的回答: ${userAnswer}<br>
+                    标准答案: ${item.ans}
+                </div>
+            `;
+            resultsDiv.innerHTML += resultHtml;
+            if (isCorrect) correctCount++;
+            totalCount++;
+        });
+
+        // 最终得分
+        const finalScoreHtml = `
+            <h3>⭐ 最终得分：<span class="${correctCount >= totalCount * 0.8 ? 'correct' : 'incorrect'}">${correctCount} / ${totalCount}</span></h3>
+            <p>请仔细核对错误答案，巩固商务书面表达。</p>
+            <hr>
+        `;
+        resultsDiv.innerHTML = finalScoreHtml + resultsDiv.innerHTML;
+        
+        window.scrollTo(0, 0); 
+    }
+
+    // 页面加载完成后初始化
+    window.onload = initializeQuiz;
+
+</script>
+</body>
+</html>
